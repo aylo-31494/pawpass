@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>PawPass — Your dog's care profile</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+--cream:#FFF8F0;--cream2:#FFF1E4;--cream3:#FFE8D4;
+--peach:#FFCBA4;--peach-dark:#E8A878;
+--sage:#B8D4B8;--sage-light:#E4F0E4;--sage-dark:#7BA87B;
+--sky:#B4D4E4;--sky-light:#E0F0F8;--sky-dark:#6AA4C0;
+--lavender:#C8B8D8;--lavender-light:#EDE4F4;--lavender-dark:#9878B4;
+--coral:#E8887A;--coral-light:#FDE8E4;--coral-dark:#C4584A;
+--warm:#8B7355;--warm-light:#A8967A;
+--text:#4A3728;--text2:#7A6858;--text3:#A89888;
+--white:#FFFFFF;
+--shadow:0 2px 8px rgba(74,55,40,0.06),0 8px 24px rgba(74,55,40,0.04);
+--shadow-lg:0 4px 12px rgba(74,55,40,0.08),0 12px 32px rgba(74,55,40,0.06);
+--radius:20px;--radius-sm:14px;--radius-xs:10px;
+}
+body{background:#2A2420;font-family:'Nunito',sans-serif;color:var(--text);overflow:hidden;display:flex;align-items:center;justify-content:center;min-height:100vh;-webkit-font-smoothing:antialiased}
+.phone{width:390px;height:844px;background:var(--cream);border-radius:44px;overflow:hidden;position:relative;box-shadow:0 0 0 3px #3a3430,0 20px 60px rgba(0,0,0,0.5)}
+.status-bar{height:54px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 28px 8px;font-size:12px;font-weight:700;color:var(--text);position:relative;z-index:10}
+.notch{width:126px;height:34px;background:var(--text);border-radius:0 0 20px 20px;position:absolute;top:0;left:50%;transform:translateX(-50%)}
+.screen{position:absolute;top:0;left:0;width:100%;height:100%;overflow-y:auto;overflow-x:hidden;opacity:0;pointer-events:none;transition:opacity 0.4s ease,transform 0.4s ease;transform:translateX(30px);-webkit-overflow-scrolling:touch}
+.screen.active{opacity:1;pointer-events:auto;transform:translateX(0)}
+.pad{padding:0 24px 120px}
+.btn{display:flex;align-items:center;justify-content:center;height:56px;border-radius:28px;font-family:'Nunito',sans-serif;font-size:16px;font-weight:700;border:none;cursor:pointer;transition:all 0.2s;width:100%;letter-spacing:-0.2px}
+.btn:active{transform:scale(0.97)}
+.btn-primary{background:var(--text);color:var(--cream)}
+.btn-sage{background:var(--sage);color:#3A5A3A}
+.btn-coral{background:var(--coral);color:white}
+.btn-ghost{background:none;border:none;color:var(--text2);font-family:'Nunito',sans-serif;font-size:14px;font-weight:600;cursor:pointer;height:44px}
+.btn-sm{height:44px;border-radius:22px;font-size:14px;padding:0 20px;width:auto}
+.card{background:var(--white);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+h1{font-family:'Fraunces',serif;font-weight:600;font-size:28px;line-height:1.2;color:var(--text)}
+h2{font-family:'Fraunces',serif;font-weight:600;font-size:22px;line-height:1.25;color:var(--text)}
+h3{font-size:14px;font-weight:700;color:var(--text)}
+.label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;color:var(--text3)}
+.body{font-size:14px;color:var(--text2);line-height:1.6}
+.small{font-size:12px;color:var(--text3);line-height:1.5}
+.back{position:absolute;top:56px;left:20px;width:38px;height:38px;border-radius:19px;background:rgba(255,255,255,0.85);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:5;border:none;transition:all 0.2s}
+.back:active{transform:scale(0.9)}
+.back svg{width:18px;height:18px;stroke:var(--text);stroke-width:2.5;fill:none}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes wiggle{0%,100%{transform:rotate(0deg)}25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
+.fade-up{animation:fadeUp 0.5s ease forwards}
+.d1{animation-delay:0.1s;opacity:0}.d2{animation-delay:0.2s;opacity:0}.d3{animation-delay:0.3s;opacity:0}.d4{animation-delay:0.4s;opacity:0}.d5{animation-delay:0.5s;opacity:0}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:6px 14px;border-radius:20px;font-size:12px;font-weight:700}
+.pill-sage{background:var(--sage-light);color:var(--sage-dark)}
+.pill-coral{background:var(--coral-light);color:var(--coral-dark)}
+.pill-sky{background:var(--sky-light);color:var(--sky-dark)}
+.pill-lavender{background:var(--lavender-light);color:var(--lavender-dark)}
+.dog-avatar{width:80px;height:80px;border-radius:40px;background:var(--peach);display:flex;align-items:center;justify-content:center;font-size:36px;box-shadow:0 4px 12px rgba(232,136,122,0.2)}
+.dog-avatar-lg{width:100px;height:100px;border-radius:50px;font-size:44px}
+.dog-avatar-sm{width:48px;height:48px;border-radius:24px;font-size:22px}
+.info-row{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--cream2)}
+.info-row:last-child{border-bottom:none}
+.info-icon{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.emergency-card{background:linear-gradient(135deg,var(--coral) 0%,#E87A8A 100%);border-radius:var(--radius);padding:20px;color:white;box-shadow:0 4px 16px rgba(232,136,122,0.3)}
+.emergency-card h3{color:white}
+.emergency-card .body{color:rgba(255,255,255,0.85)}
+.share-card{background:linear-gradient(135deg,var(--sage) 0%,var(--sky) 100%);border-radius:var(--radius);padding:20px;color:#2A4A38;box-shadow:0 4px 16px rgba(184,212,184,0.3)}
+.tab-bar{position:absolute;bottom:0;left:0;right:0;height:90px;background:rgba(255,248,240,0.95);backdrop-filter:blur(12px);display:flex;align-items:flex-start;justify-content:space-around;padding-top:10px;border-top:1px solid var(--cream3);z-index:10}
+.tab{display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;opacity:0.4;transition:opacity 0.2s}
+.tab.active{opacity:1}
+.tab svg{width:24px;height:24px;stroke:var(--text);stroke-width:1.8;fill:none}
+.tab span{font-size:10px;font-weight:700;color:var(--text)}
+.section-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.progress-ring{width:120px;height:120px;border-radius:60px;border:4px solid var(--sage);display:flex;align-items:center;justify-content:center;margin:0 auto;position:relative}
+.progress-ring::before{content:'';position:absolute;inset:8px;border-radius:50%;border:2px dashed var(--cream3)}
+.care-tag{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:8px;font-size:11px;font-weight:700;margin:2px}
+.grain{position:fixed;inset:0;pointer-events:none;opacity:0.03;z-index:100;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E")}
+.bubble{position:absolute;border-radius:50%;opacity:0.15}
+.b1{width:200px;height:200px;background:var(--peach);top:-60px;right:-40px;animation:float 6s ease-in-out infinite}
+.b2{width:140px;height:140px;background:var(--sage);bottom:100px;left:-30px;animation:float 8s ease-in-out infinite 1s}
+.b3{width:100px;height:100px;background:var(--sky);top:200px;right:-20px;animation:float 7s ease-in-out infinite 2s}
+.toggle{width:48px;height:28px;border-radius:14px;background:var(--cream3);position:relative;cursor:pointer;transition:background 0.2s}
+.toggle.on{background:var(--sage)}
+.toggle::after{content:'';position:absolute;width:22px;height:22px;border-radius:11px;background:white;top:3px;left:3px;transition:transform 0.2s;box-shadow:0 2px 4px rgba(0,0,0,0.1)}
+.toggle.on::after{transform:translateX(20px)}
+</style>
+</head>
+<body>
+<div class="phone" id="app">
+<div class="status-bar"><span>9:41</span><div class="notch"></div><span>100%</span></div>
+<div class="grain"></div>
+
+<!-- SCREEN 1: WELCOME -->
+<div class="screen active" id="s-welcome">
+<div style="height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding:0 28px 50px;position:relative;overflow:hidden">
+<div class="b1"></div><div class="b2"></div><div class="b3"></div>
+<div style="flex:1;display:flex;align-items:center;justify-content:center;flex-direction:column;padding-top:80px">
+<div style="font-size:64px;margin-bottom:16px;animation:wiggle 2s ease-in-out infinite" class="fade-up">🐾</div>
+<h1 style="text-align:center;font-size:32px;margin-bottom:8px" class="fade-up d1">PawPass</h1>
+<p class="body fade-up d2" style="text-align:center;max-width:280px;margin-bottom:4px">Everything anyone needs to care for your dog — in one place.</p>
+<p class="small fade-up d3" style="text-align:center;max-width:260px">Create a care profile. Share it with anyone you trust. Never scroll through old texts for the vet's number again.</p>
+</div>
+<div class="fade-up d4">
+<button class="btn btn-primary" onclick="goTo('s-create')" style="margin-bottom:10px">Create my dog's profile</button>
+<button class="btn-ghost" onclick="goTo('s-profile')">See a demo profile</button>
+</div>
+</div>
+</div>
+
+<!-- SCREEN 2: CREATE PROFILE -->
+<div class="screen" id="s-create">
+<button class="back" onclick="goTo('s-welcome')"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+<div style="padding-top:104px" class="pad">
+<h2 style="margin-bottom:4px">Let's set up your pup</h2>
+<p class="body" style="margin-bottom:24px">Takes about 2 minutes. You can always edit later.</p>
+
+<div class="card" style="margin-bottom:16px;text-align:center;padding:28px">
+<div class="dog-avatar-lg" style="margin:0 auto 12px;cursor:pointer;transition:transform 0.2s" onclick="this.style.transform='scale(1.05)';setTimeout(()=>this.style.transform='',200)">🐕</div>
+<p class="small">Tap to add a photo</p>
+</div>
+
+<div class="card" style="margin-bottom:16px">
+<div class="label" style="margin-bottom:12px">The basics</div>
+<div style="margin-bottom:12px">
+<label class="small" style="display:block;margin-bottom:4px;font-weight:700;color:var(--text)">Name</label>
+<input type="text" placeholder="What's your dog's name?" value="Mochi" style="width:100%;padding:12px 16px;border:1.5px solid var(--cream3);border-radius:var(--radius-xs);font-family:'Nunito';font-size:14px;color:var(--text);background:var(--cream);outline:none" onfocus="this.style.borderColor='var(--sage)'" onblur="this.style.borderColor='var(--cream3)'">
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px">
+<div>
+<label class="small" style="display:block;margin-bottom:4px;font-weight:700;color:var(--text)">Breed</label>
+<input type="text" placeholder="Breed" value="Shiba Inu" style="width:100%;padding:12px 16px;border:1.5px solid var(--cream3);border-radius:var(--radius-xs);font-family:'Nunito';font-size:14px;color:var(--text);background:var(--cream);outline:none">
+</div>
+<div>
+<label class="small" style="display:block;margin-bottom:4px;font-weight:700;color:var(--text)">Age</label>
+<input type="text" placeholder="Age" value="3 years" style="width:100%;padding:12px 16px;border:1.5px solid var(--cream3);border-radius:var(--radius-xs);font-family:'Nunito';font-size:14px;color:var(--text);background:var(--cream);outline:none">
+</div>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+<div>
+<label class="small" style="display:block;margin-bottom:4px;font-weight:700;color:var(--text)">Weight</label>
+<input type="text" placeholder="lbs" value="23 lbs" style="width:100%;padding:12px 16px;border:1.5px solid var(--cream3);border-radius:var(--radius-xs);font-family:'Nunito';font-size:14px;color:var(--text);background:var(--cream);outline:none">
+</div>
+<div>
+<label class="small" style="display:block;margin-bottom:4px;font-weight:700;color:var(--text)">Sex</label>
+<input type="text" placeholder="M/F" value="Male" style="width:100%;padding:12px 16px;border:1.5px solid var(--cream3);border-radius:var(--radius-xs);font-family:'Nunito';font-size:14px;color:var(--text);background:var(--cream);outline:none">
+</div>
+</div>
+</div>
+
+<button class="btn btn-sage" onclick="goTo('s-create2')">Next: Care details</button>
+</div>
+</div>
+
+<!-- SCREEN 2B: CREATE - CARE DETAILS -->
+<div class="screen" id="s-create2">
+<button class="back" onclick="goTo('s-create')"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+<div style="padding-top:104px" class="pad">
+<div style="display:flex;gap:6px;margin-bottom:20px"><div style="flex:1;height:4px;border-radius:2px;background:var(--sage)"></div><div style="flex:1;height:4px;border-radius:2px;background:var(--sage)"></div><div style="flex:1;height:4px;border-radius:2px;background:var(--cream3)"></div></div>
+<h2 style="margin-bottom:4px">Care details</h2>
+<p class="body" style="margin-bottom:24px">What does someone need to know to take care of Mochi?</p>
+
+<div class="card" style="margin-bottom:16px">
+<div class="label" style="margin-bottom:12px">🍖 Feeding</div>
+<textarea placeholder="What does Mochi eat, how much, and when?" style="width:100%;padding:12px 16px;border:1.5px solid var(--cream3);border-radius:var(--radius-xs);font-family:'Nunito';font-size:14px;color:var(--text);background:var(--cream);outline:none;resize:none;height:80px">1 cup kibble (Blue Buffalo) morning and evening. Fresh water always. One dental chew after dinner. NO chocolate, grapes, or onions.</textarea>
+</div>
+
+<div class="card" style="margin-bottom:16px">
+<div class="label" style="margin-bottom:12px">🚶 Walking & exercise</div>
+<textarea placeholder="Walk schedule, energy level, leash behavior..." style="width:100%;padding:12px 16px;border:1.5px solid var(--cream3);border-radius:var(--radius-xs);font-family:'Nunito';font-size:14px;color:var(--text);background:var(--cream);outline:none;resize:none;height:80px">2 walks/day, 20-30 min each. Pulls on leash around squirrels. Good off-leash at fenced parks. Gets zoomies around 7pm — totally normal.</textarea>
+</div>
+
+<div class="card" style="margin-bottom:16px">
+<div class="label" style="margin-bottom:12px">💊 Medications & allergies</div>
+<textarea placeholder="Any medications, supplements, or allergies?" style="width:100%;padding:12px 16px;border:1.5px solid var(--cream3);border-radius:var(--radius-xs);font-family:'Nunito';font-size:14px;color:var(--text);background:var(--cream);outline:none;resize:none;height:80px">Monthly heartworm pill (Heartgard, 1st of each month). Allergic to chicken — causes itching. Fish oil supplement with morning meal.</textarea>
+</div>
+
+<button class="btn btn-sage" onclick="goTo('s-create3')">Next: Emergency info</button>
+</div>
+</div>
+
+<!-- SCREEN 2C: CREATE - EMERGENCY -->
+<div class="screen" id="s-create3">
+<button class="back" onclick="goTo('s-create2')"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+<div style="padding-top:104px" class="pad">
+<div style="display:flex;gap:6px;margin-bottom:20px"><div style="flex:1;height:4px;border-radius:2px;background:var(--sage)"></div><div style="flex:1;height:4px;border-radius:2px;background:var(--sage)"></div><div style="flex:1;height:4px;border-radius:2px;background:var(--sage)"></div></div>
+<h2 style="margin-bottom:4px">Emergency info</h2>
+<p class="body" style="margin-bottom:24px">This is the most important part. Whoever's watching Mochi will see this first if something goes wrong.</p>
+
+<div class="card" style="margin-bottom:16px">
+<div class="label" style="margin-bottom:12px">🏥 Veterinarian</div>
+<input type="text" placeholder="Vet clinic name" value="Shadyside Animal Hospital" style="width:100%;padding:12px 16px;border:1.5px solid var(--cream3);border-radius:var(--radius-xs);font-family:'Nunito';font-size:14px;color:var(--text);background:var(--cream);outline:none;margin-bottom:8px">
+<input type="text" placeholder="Phone number" value="(412) 555-0187" style="width:100%;padding:12px 16px;border:1.5px solid var(--cream3);border-radius:var(--radius-xs);font-family:'Nunito';font-size:14px;color:var(--text);background:var(--cream);outline:none;margin-bottom:8px">
+<input type="text" placeholder="Address" value="5432 Walnut St, Pittsburgh PA" style="width:100%;padding:12px 16px;border:1.5px solid var(--cream3);border-radius:var(--radius-xs);font-family:'Nunito';font-size:14px;color:var(--text);background:var(--cream);outline:none">
+</div>
+
+<div class="card" style="margin-bottom:16px">
+<div class="label" style="margin-bottom:12px">🚨 Emergency vet (24hr)</div>
+<input type="text" placeholder="Emergency clinic" value="Pittsburgh Veterinary Emergency Center" style="width:100%;padding:12px 16px;border:1.5px solid var(--cream3);border-radius:var(--radius-xs);font-family:'Nunito';font-size:14px;color:var(--text);background:var(--cream);outline:none;margin-bottom:8px">
+<input type="text" placeholder="Phone number" value="(412) 555-0911" style="width:100%;padding:12px 16px;border:1.5px solid var(--cream3);border-radius:var(--radius-xs);font-family:'Nunito';font-size:14px;color:var(--text);background:var(--cream);outline:none">
+</div>
+
+<div class="card" style="margin-bottom:16px">
+<div class="label" style="margin-bottom:12px">📋 Insurance</div>
+<input type="text" placeholder="Pet insurance provider" value="Lemonade Pet — Policy #LP-8834721" style="width:100%;padding:12px 16px;border:1.5px solid var(--cream3);border-radius:var(--radius-xs);font-family:'Nunito';font-size:14px;color:var(--text);background:var(--cream);outline:none">
+</div>
+
+<div class="card" style="margin-bottom:24px">
+<div class="label" style="margin-bottom:12px">⚠️ If something seems wrong</div>
+<textarea placeholder="What should the caregiver do if there's a problem?" style="width:100%;padding:12px 16px;border:1.5px solid var(--cream3);border-radius:var(--radius-xs);font-family:'Nunito';font-size:14px;color:var(--text);background:var(--cream);outline:none;resize:none;height:100px">If Mochi vomits more than once or refuses food for 12+ hours, call the vet. If he's limping, check his paws for cuts first — he steps on things. If he eats something he shouldn't, call poison control: (888) 426-4435. When in doubt, text me first — but if you can't reach me, go to the emergency vet. I'd rather have a false alarm than a late one.</textarea>
+</div>
+
+<button class="btn btn-primary" onclick="goTo('s-done')">Create Mochi's profile ✨</button>
+</div>
+</div>
+
+<!-- SCREEN 3: DONE / SHARE -->
+<div class="screen" id="s-done">
+<div style="height:100%;display:flex;flex-direction:column;justify-content:center;padding:0 28px;text-align:center;position:relative;overflow:hidden">
+<div class="b1"></div><div class="b2"></div>
+<div style="font-size:72px;margin-bottom:16px">🎉</div>
+<h1 style="margin-bottom:8px">Mochi's profile is ready!</h1>
+<p class="body" style="margin-bottom:32px;max-width:280px;margin-left:auto;margin-right:auto">Anyone you share this with will have everything they need to care for Mochi.</p>
+
+<div class="share-card" style="margin-bottom:16px;text-align:left">
+<h3 style="color:#2A4A38;margin-bottom:8px">Share Mochi's profile</h3>
+<p style="font-size:13px;color:#3A6A48;margin-bottom:14px;line-height:1.5">Send a link to your dog sitter, walker, or anyone watching Mochi. They don't need to download anything.</p>
+<div style="display:flex;gap:8px">
+<button class="btn btn-sm" style="flex:1;background:rgba(255,255,255,0.7);color:#2A4A38;border:none;font-weight:700" onclick="alert('Link copied!')">Copy link</button>
+<button class="btn btn-sm" style="flex:1;background:rgba(255,255,255,0.7);color:#2A4A38;border:none;font-weight:700" onclick="alert('Share sheet opened')">Share</button>
+</div>
+</div>
+
+<div class="card" style="margin-bottom:16px;text-align:left">
+<div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
+<span style="font-size:18px">🏷️</span>
+<h3>NFC collar tag</h3>
+</div>
+<p class="body">Order a PawPass tag for Mochi's collar. Anyone who taps it gets his care profile instantly — even if he's lost.</p>
+<button class="btn-ghost" style="padding:0;margin-top:6px;color:var(--sage-dark)">Order a tag — $12.99</button>
+</div>
+
+<button class="btn btn-primary" onclick="goTo('s-profile')">View Mochi's profile</button>
+</div>
+</div>
+
+<!-- SCREEN 4: DOG PROFILE (caregiver view) -->
+<div class="screen" id="s-profile">
+<div style="background:linear-gradient(180deg,var(--cream2) 0%,var(--cream) 100%);padding:68px 24px 20px;text-align:center;position:relative">
+<button class="back" onclick="goBack()" style="background:rgba(255,255,255,0.7)"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+<div class="dog-avatar-lg" style="margin:0 auto 12px;animation:float 4s ease-in-out infinite">🐕</div>
+<h1 style="font-size:26px;margin-bottom:2px">Mochi</h1>
+<p class="body">Shiba Inu · 3 years · 23 lbs · Male</p>
+<div style="display:flex;gap:6px;justify-content:center;margin-top:10px;flex-wrap:wrap">
+<span class="pill pill-sage">Chicken allergy</span>
+<span class="pill pill-lavender">Heartworm meds</span>
+<span class="pill pill-sky">Good off-leash</span>
+</div>
+</div>
+
+<div class="pad" style="padding-top:16px">
+<!-- EMERGENCY BANNER -->
+<div class="emergency-card" style="margin-bottom:16px;cursor:pointer" onclick="goTo('s-emergency')">
+<div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
+<span style="font-size:20px">🚨</span>
+<h3>Emergency info</h3>
+<span style="margin-left:auto;font-size:12px;opacity:0.8">Tap to view →</span>
+</div>
+<p class="body">Vet, emergency contacts, insurance, and what to do if something goes wrong.</p>
+</div>
+
+<!-- FEEDING -->
+<div class="card" style="margin-bottom:12px">
+<div class="section-header">
+<div style="display:flex;align-items:center;gap:8px"><span style="font-size:18px">🍖</span><h3>Feeding</h3></div>
+</div>
+<p class="body">1 cup kibble (Blue Buffalo) morning and evening. Fresh water always. One dental chew after dinner.</p>
+<div style="margin-top:10px;padding:10px 14px;background:var(--coral-light);border-radius:var(--radius-xs)">
+<p style="font-size:12px;font-weight:700;color:var(--coral-dark)">⚠️ No chocolate, grapes, or onions</p>
+</div>
+</div>
+
+<!-- WALKING -->
+<div class="card" style="margin-bottom:12px">
+<div class="section-header">
+<div style="display:flex;align-items:center;gap:8px"><span style="font-size:18px">🚶</span><h3>Walking & exercise</h3></div>
+</div>
+<p class="body">2 walks/day, 20-30 min each. Pulls on leash around squirrels. Good off-leash at fenced parks.</p>
+<p class="body" style="margin-top:6px">Gets zoomies around 7pm — totally normal. 😄</p>
+</div>
+
+<!-- MEDS -->
+<div class="card" style="margin-bottom:12px">
+<div class="section-header">
+<div style="display:flex;align-items:center;gap:8px"><span style="font-size:18px">💊</span><h3>Medications</h3></div>
+</div>
+<div class="info-row">
+<div class="info-icon" style="background:var(--lavender-light)">💜</div>
+<div><h3 style="font-size:13px">Heartgard</h3><p class="small">Monthly heartworm pill · 1st of each month</p></div>
+</div>
+<div class="info-row">
+<div class="info-icon" style="background:var(--sky-light)">🐟</div>
+<div><h3 style="font-size:13px">Fish oil supplement</h3><p class="small">With morning meal · for coat health</p></div>
+</div>
+</div>
+
+<!-- PERSONALITY -->
+<div class="card" style="margin-bottom:12px">
+<div class="section-header">
+<div style="display:flex;align-items:center;gap:8px"><span style="font-size:18px">🧡</span><h3>Personality notes</h3></div>
+</div>
+<p class="body">Stubborn but sweet. Will ignore you if he doesn't want to do something — just wait him out. Loves belly rubs but only after he trusts you (give it 10 minutes). Barks at delivery people but is harmless.</p>
+</div>
+
+<!-- SHARED WITH -->
+<div class="card" style="margin-bottom:16px">
+<div class="section-header">
+<div style="display:flex;align-items:center;gap:8px"><span style="font-size:18px">👥</span><h3>Shared with</h3></div>
+</div>
+<div class="info-row">
+<div class="dog-avatar-sm" style="background:var(--sage-light);font-size:16px">🧑</div>
+<div><h3 style="font-size:13px">Amber (Dog Aunt)</h3><p class="small">Full access · Last visited 3 days ago</p></div>
+</div>
+<div class="info-row">
+<div class="dog-avatar-sm" style="background:var(--sky-light);font-size:16px">🧑</div>
+<div><h3 style="font-size:13px">Jamie (Dog Walker)</h3><p class="small">Walk & feeding info only</p></div>
+</div>
+</div>
+</div>
+
+<div class="tab-bar">
+<div class="tab active"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg><span>Profile</span></div>
+<div class="tab" onclick="goTo('s-emergency')"><svg viewBox="0 0 24 24"><path d="M12 9v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg><span>Emergency</span></div>
+<div class="tab"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg><span>Shared</span></div>
+<div class="tab"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg><span>Settings</span></div>
+</div>
+</div>
+
+<!-- SCREEN 5: EMERGENCY VIEW -->
+<div class="screen" id="s-emergency">
+<button class="back" onclick="goTo('s-profile')"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+<div style="padding-top:100px" class="pad">
+<div style="display:flex;align-items:center;gap:10px;margin-bottom:20px">
+<span style="font-size:28px">🚨</span>
+<div><h2 style="margin-bottom:0">Emergency info</h2><p class="small">For Mochi · Shiba Inu · 3 yrs</p></div>
+</div>
+
+<div class="emergency-card" style="margin-bottom:12px">
+<h3 style="margin-bottom:12px">🏥 Primary vet</h3>
+<p style="font-size:16px;font-weight:700;color:white">Shadyside Animal Hospital</p>
+<p style="font-size:14px;color:rgba(255,255,255,0.85);margin-bottom:8px">5432 Walnut St, Pittsburgh PA</p>
+<button class="btn btn-sm" style="background:rgba(255,255,255,0.25);color:white;border:none;font-weight:700;width:100%" onclick="alert('Calling (412) 555-0187')">📞 Call (412) 555-0187</button>
+</div>
+
+<div class="emergency-card" style="margin-bottom:12px;background:linear-gradient(135deg,#C4584A 0%,#D86858 100%)">
+<h3 style="margin-bottom:12px">🚨 Emergency vet (24hr)</h3>
+<p style="font-size:16px;font-weight:700;color:white">Pittsburgh Veterinary Emergency Center</p>
+<p style="font-size:14px;color:rgba(255,255,255,0.85);margin-bottom:8px">Open 24/7 · All emergencies</p>
+<button class="btn btn-sm" style="background:rgba(255,255,255,0.25);color:white;border:none;font-weight:700;width:100%" onclick="alert('Calling (412) 555-0911')">📞 Call (412) 555-0911</button>
+</div>
+
+<div class="card" style="margin-bottom:12px">
+<h3 style="margin-bottom:8px">📋 Insurance</h3>
+<p class="body">Lemonade Pet</p>
+<p class="small">Policy #LP-8834721</p>
+</div>
+
+<div class="card" style="margin-bottom:12px">
+<h3 style="margin-bottom:8px">⚠️ Known allergies</h3>
+<div style="display:flex;gap:6px;flex-wrap:wrap">
+<span class="pill pill-coral">Chicken — causes itching</span>
+</div>
+</div>
+
+<div class="card" style="margin-bottom:12px">
+<h3 style="margin-bottom:8px">☠️ Toxic food reminder</h3>
+<div style="display:flex;gap:6px;flex-wrap:wrap">
+<span class="care-tag" style="background:var(--coral-light);color:var(--coral-dark)">🍫 Chocolate</span>
+<span class="care-tag" style="background:var(--coral-light);color:var(--coral-dark)">🍇 Grapes</span>
+<span class="care-tag" style="background:var(--coral-light);color:var(--coral-dark)">🧅 Onions</span>
+</div>
+<p class="small" style="margin-top:8px">Poison control: (888) 426-4435</p>
+</div>
+
+<div class="card" style="margin-bottom:12px;border-left:3px solid var(--coral)">
+<h3 style="margin-bottom:8px">What to do if something seems wrong</h3>
+<p class="body">If Mochi vomits more than once or refuses food for 12+ hours, call the vet.</p>
+<p class="body" style="margin-top:6px">If he's limping, check his paws for cuts first — he steps on things.</p>
+<p class="body" style="margin-top:6px">If he eats something he shouldn't, call poison control: (888) 426-4435.</p>
+<p class="body" style="margin-top:6px;font-weight:700;color:var(--text)">When in doubt, text me first — but if you can't reach me, go to the emergency vet. I'd rather have a false alarm than a late one.</p>
+</div>
+
+<div class="card" style="text-align:center">
+<h3 style="margin-bottom:8px">📞 Call Mochi's owner</h3>
+<button class="btn btn-coral" onclick="alert('Calling Sarah...')">Call Sarah</button>
+</div>
+</div>
+</div>
+
+</div>
+
+<script>
+let cur='s-welcome',hist=[];
+function goTo(id){
+const c=document.getElementById(cur),n=document.getElementById(id);
+if(!c||!n||id===cur)return;
+hist.push(cur);
+c.classList.remove('active');
+n.classList.add('active');
+cur=id;
+n.scrollTop=0;
+}
+function goBack(){
+if(!hist.length)return;
+const prev=hist.pop();
+document.getElementById(cur).classList.remove('active');
+document.getElementById(prev).classList.add('active');
+cur=prev;
+}
+</script>
+</body>
+</html>
